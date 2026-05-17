@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive educational sandbox showcasing three fundamental JavaScript mini-projects: Color Palette Generator, CRUD Task Manager, and Table Generator. Built with premium glassmorphism design.">
+    <title>Interactive Dev Sandbox | Educational Mini-Projects Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
+                </div>
+                <div class="brand-info">
+                    <h1>DevSandbox</h1>
+                    <span>Interactive Workspace</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#overview" class="menu-item active" id="nav-overview">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                    <span>Dashboard Home</span>
+                </a>
+                <a href="#palette-generator" class="menu-item" id="nav-palette">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.63-.77 1.63-1.7 0-.44-.18-.85-.46-1.17-.29-.32-.47-.74-.47-1.21 0-.93.77-1.69 1.7-1.69h1.86c3.41 0 6.18-2.77 6.18-6.18C22 5.8 17.5 2 12 2Z"></path></svg>
+                    <span>Color Palette</span>
+                </a>
+                <a href="#task-manager" class="menu-item" id="nav-tasks">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><path d="m9 12 2 2 4-4"></path></svg>
+                    <span>CRUD Tasks</span>
+                </a>
+                <a href="#table-generator" class="menu-item" id="nav-table">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="M3 12h18"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+                    <span>Table Generator</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+                    <div class="user-details">
+                        <h4>A. Ayman Mohamed</h4>
+                        <p>Student Developer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-wrapper">
+            <!-- Top Dashboard Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <h2 class="view-title" id="current-view-title">Dashboard Overview</h2>
+                </div>
+                <div class="header-right">
+                    <div class="live-badge">
+                        <span class="pulse-dot"></span>
+                        Interactive Live Sandbox
+                    </div>
+                    <div class="date-display" id="date-display">Monday, May 18, 2026</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Container -->
+            <div class="content-container">
+                
+                <!-- 1. OVERVIEW DASHBOARD VIEW -->
+                <section id="overview" class="view-section active-view">
+                    <div class="welcome-banner">
+                        <div class="banner-content">
+                            <h3>Welcome to DevSandbox! 🚀</h3>
+                            <p>This sandbox provides hands-on interactive versions of three key web development components. Each page offers both a <strong>live interactive sandbox</strong> and <strong>conceptual code walkthroughs</strong> matching professional implementation standards.</p>
+                        </div>
+                        <div class="banner-glow"></div>
+                    </div>
+
+                    <div class="overview-grid">
+                        <!-- Palette Card -->
+                        <div class="overview-card hover-glow-cyan" onclick="switchView('palette-generator')">
+                            <div class="overview-card-header cyan">
+                                <div class="card-icon">🎨</div>
+                                <span>Mini-Project 1</span>
+                            </div>
+                            <h3>Color Palette Generator</h3>
+                            <p>Generate random harmonic color schemes, visually preview them in real-time, copy HEX hex-codes to clipboard with one click, and see immediate UI responses.</p>
+                            <div class="preview-mini-palette">
+                                <div style="background: #ef4444;"></div>
+                                <div style="background: #22c55e;"></div>
+                                <div style="background: #3b82f6;"></div>
+                                <div style="background: #eab308;"></div>
+                                <div style="background: #ec4899;"></div>
+                            </div>
+                            <span class="card-action-btn">Launch Workspace →</span>
+                        </div>
+
+                        <!-- Task Card -->
+                        <div class="overview-card hover-glow-purple" onclick="switchView('task-manager')">
+                            <div class="overview-card-header purple">
+                                <div class="card-icon">📝</div>
+                                <span>Mini-Project 2</span>
+                            </div>
+                            <h3>CRUD Task Manager</h3>
+                            <p>Manage list items dynamically with Full Create, Read, Update, and Delete options. Data is fully persisted to localStorage for cross-session support.</p>
+                            <div class="preview-mini-tasks">
+                                <div><span class="checked"></span> Buy fresh groceries</div>
+                                <div><span></span> Work on CSS transitions</div>
+                            </div>
+                            <span class="card-action-btn">Launch Workspace →</span>
+                        </div>
+
+                        <!-- Table Card -->
+                        <div class="overview-card hover-glow-blue" onclick="switchView('table-generator')">
+                            <div class="overview-card-header blue">
+                                <div class="card-icon">📊</div>
+                                <span>Mini-Project 3</span>
+                            </div>
+                            <h3>Dynamic Table Generator</h3>
+                            <p>Compile arrays of structured data into standard semantic tables. Interactively add rows, style states with status labels, and output corresponding structures.</p>
+                            <div class="preview-mini-table">
+                                <table>
+                                    <tr><td>1</td><td>John Doe</td><td class="status-active">Active</td></tr>
+                                    <tr><td>2</td><td>Jane Smith</td><td class="status-pending">Pending</td></tr>
+                                </table>
+                            </div>
+                            <span class="card-action-btn">Launch Workspace →</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. COLOR PALETTE GENERATOR VIEW -->
+                <section id="palette-generator" class="view-section">
+                    <div class="project-header">
+                        <h2>🎨 Mini-Project 2: Color Palette Generator</h2>
+                    </div>
+                    
+                    <div class="project-grid layout-palette">
+                        <!-- Left Columns - Code Explanations -->
+                        <div class="code-column">
+                            <!-- Code Card 1 -->
+                            <div class="card code-card border-blue">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                    <h3>Generate Random Colors</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">function</span> <span class="f">getRandomColor</span>() {
+  <span class="k">const</span> <span class="v">r</span> = Math.floor(Math.random() * <span class="n">256</span>);
+  <span class="k">const</span> <span class="v">g</span> = Math.floor(Math.random() * <span class="n">256</span>);
+  <span class="k">const</span> <span class="v">b</span> = Math.floor(Math.random() * <span class="n">256</span>);
+  <span class="k">return</span> <span class="s">`rgb(${r}, ${g}, ${b})`</span>;
+}</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Code Card 2 -->
+                            <div class="card code-card border-purple">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                    <h3>Create Color Boxes</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">function</span> <span class="f">createColorBox</span>(<span class="v">color</span>) {
+  <span class="k">const</span> <span class="v">box</span> = document.createElement(<span class="s">'div'</span>);
+  <span class="v">box</span>.style.background = <span class="v">color</span>;
+  <span class="v">box</span>.textContent = <span class="v">color</span>;
+  <span class="k">return</span> <span class="v">box</span>;
+}</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Code Card 3 -->
+                            <div class="card code-card border-green">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    <h3>Copy to Clipboard</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code>navigator.clipboard.writeText(<span class="v">color</span>);
+alert(<span class="s">'Color copied!'</span>);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Interactive Preview -->
+                        <div class="preview-column">
+                            <!-- Color Palette Preview Card -->
+                            <div class="card live-card border-cyan">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                    <h3>Color Palette Preview</h3>
+                                    <button class="action-btn" id="btn-palette-trigger">Generate New Palette</button>
+                                </div>
+                                
+                                <div class="palette-preview-container" id="palette-live-preview">
+                                    <!-- Dynamic Color Boxes Appended Here -->
+                                </div>
+                            </div>
+
+                            <!-- Code Card 4 -->
+                            <div class="card code-card border-orange">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    <h3>Generate Palette Code</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">const</span> <span class="v">palette</span> = document.getElementById(<span class="s">'palette'</span>);
+<span class="k">for</span> (<span class="k">let</span> <span class="v">i</span> = <span class="n">0</span>; <span class="v">i</span> &lt; <span class="n">5</span>; <span class="v">i</span>++) {
+  <span class="k">const</span> <span class="v">color</span> = getRandomColor();
+  <span class="k">const</span> <span class="v">box</span> = createColorBox(color);
+  <span class="v">box</span>.addEventListener(<span class="s">'click'</span>, () =&gt; copyColor(color));
+  <span class="v">palette</span>.appendChild(box);
+}</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Key Features & Interactions -->
+                            <div class="stats-row">
+                                <div class="stats-card feature-list border-pink">
+                                    <h4>Key Features</h4>
+                                    <ul>
+                                        <li><span>✓</span> Random colors</li>
+                                        <li><span>✓</span> Dynamic creation</li>
+                                        <li><span>✓</span> HEX & RGB display</li>
+                                    </ul>
+                                </div>
+                                <div class="stats-card interaction-list border-blue">
+                                    <h4>Interaction</h4>
+                                    <ul>
+                                        <li><span>✓</span> Click card to copy</li>
+                                        <li><span>✓</span> Generate new</li>
+                                        <li><span>✓</span> Visual feedback toast</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CRUD TASK MANAGER VIEW -->
+                <section id="task-manager" class="view-section">
+                    <div class="project-header">
+                        <h2>📝 Mini-Project: CRUD Task Manager</h2>
+                    </div>
+
+                    <div class="project-grid layout-tasks">
+                        <!-- Left Column - Code Cards -->
+                        <div class="code-column">
+                            <div class="card code-card border-blue">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                                    <h3>Create (Add Task)</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">const</span> <span class="v">input</span> = document.getElementById(<span class="s">'taskInput'</span>);
+<span class="k">const</span> <span class="v">task</span> = {
+  id: Date.now(),
+  text: input.value
+};
+<span class="v">tasks</span>.push(task);
+renderTasks();</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card code-card border-purple">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    <h3>Read (Display Tasks)</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">function</span> <span class="f">renderTasks</span>() {
+  <span class="v">list</span>.innerHTML = <span class="s">''</span>;
+  <span class="v">tasks</span>.forEach(<span class="v">task</span> =&gt; {
+    <span class="k">const</span> <span class="v">div</span> = document.createElement(<span class="s">'div'</span>);
+    <span class="v">div</span>.innerHTML = <span class="v">task</span>.text;
+    <span class="v">list</span>.appendChild(div);
+  });
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Interactivities -->
+                        <div class="preview-column">
+                            <div class="code-row-double">
+                                <div class="card code-card border-green" style="flex: 1;">
+                                    <div class="card-title-bar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                                        <h3>Update (Edit)</h3>
+                                    </div>
+                                    <div class="code-container size-sm">
+                                        <pre><code><span class="k">function</span> <span class="f">editTask</span>(<span class="v">id</span>, <span class="v">newText</span>) {
+  <span class="v">tasks</span> = <span class="v">tasks</span>.map(<span class="v">task</span> =&gt;
+    <span class="v">task</span>.id === <span class="v">id</span> ? { ...<span class="v">task</span>, text: <span class="v">newText</span> } : <span class="v">task</span>
+  );
+  renderTasks();
+}</code></pre>
+                                    </div>
+                                </div>
+
+                                <div class="card code-card border-pink" style="flex: 1;">
+                                    <div class="card-title-bar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                        <h3>Delete (Remove)</h3>
+                                    </div>
+                                    <div class="code-container size-sm">
+                                        <pre><code><span class="k">function</span> <span class="f">deleteTask</span>(<span class="v">id</span>) {
+  <span class="v">tasks</span> = <span class="v">tasks</span>.filter(<span class="v">task</span> =&gt;
+    <span class="v">task</span>.id !== <span class="v">id</span>
+  );
+  renderTasks();
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Live UI Preview Card -->
+                            <div class="card live-card border-cyan">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line><line x1="12" y1="17" x2="12" y2="20"></line></svg>
+                                    <h3>UI Preview</h3>
+                                </div>
+                                
+                                <div class="todo-app-container">
+                                    <form class="todo-form" id="todo-form">
+                                        <input type="text" id="todo-input" placeholder="Enter task..." autocomplete="off">
+                                        <button type="submit" class="action-btn">Add Task</button>
+                                    </form>
+                                    
+                                    <div class="todo-list" id="todo-list-container">
+                                        <!-- Tasks Appended Dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Key Features -->
+                            <div class="card info-footer-card border-yellow">
+                                <div class="footer-info-content">
+                                    <span class="footer-info-icon">💡</span>
+                                    <div class="info-list-horizontal">
+                                        <strong>Key Features:</strong>
+                                        <ul>
+                                            <li><span>✓</span> Add task</li>
+                                            <li><span>✓</span> Display list</li>
+                                            <li><span>✓</span> Edit task</li>
+                                            <li><span>✓</span> Delete task</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. DYNAMIC TABLE GENERATOR VIEW -->
+                <section id="table-generator" class="view-section">
+                    <div class="project-header">
+                        <h2>📊 Mini-Project 3: Table Generator</h2>
+                    </div>
+
+                    <div class="project-grid layout-table">
+                        <!-- Left Columns - Code Blocks -->
+                        <div class="code-column">
+                            <div class="card code-card border-blue">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                                    <h3>Create Table Structure</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">const</span> <span class="v">table</span> = document.createElement(<span class="s">'table'</span>);
+<span class="v">table</span>.className = <span class="s">'data-table'</span>;</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card code-card border-purple">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M12 5v14M5 12h14"></path></svg>
+                                    <h3>Add Rows & Cells</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">function</span> <span class="f">addRow</span>(<span class="v">rowData</span>) {
+  <span class="k">const</span> <span class="v">row</span> = document.createElement(<span class="s">'tr'</span>);
+  <span class="v">rowData</span>.forEach(<span class="v">text</span> =&gt; {
+    <span class="k">const</span> <span class="v">cell</span> = document.createElement(<span class="s">'td'</span>);
+    <span class="v">cell</span>.textContent = <span class="v">text</span>;
+    <span class="v">row</span>.appendChild(cell);
+  });
+  <span class="v">table</span>.appendChild(row);
+}</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="card code-card border-green">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                    <h3>Style with CSS</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="v">table</span>.style.borderCollapse = <span class="s">'collapse'</span>;
+<span class="v">table</span>.style.width = <span class="s">'100%'</span>;
+<span class="v">td</span>.style.padding = <span class="s">'12px'</span>;
+<span class="v">td</span>.style.border = <span class="s">'1px solid #334155'</span>;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column - Interactive Preview -->
+                        <div class="preview-column">
+                            <!-- Dynamic Interactive Table Preview -->
+                            <div class="card live-card border-cyan">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                    <h3>Generated Table Preview</h3>
+                                </div>
+
+                                <div class="table-controls">
+                                    <form id="table-row-form" class="table-row-form">
+                                        <div class="input-group">
+                                            <input type="text" id="tbl-name" placeholder="Name (e.g. Alice Brown)" required>
+                                            <input type="text" id="tbl-role" placeholder="Role (e.g. QA Engineer)" required>
+                                            <select id="tbl-status">
+                                                <option value="Active">Active</option>
+                                                <option value="Pending">Pending</option>
+                                                <option value="Inactive">Inactive</option>
+                                            </select>
+                                        </div>
+                                        <div class="btn-group">
+                                            <button type="submit" class="action-btn">Add Row</button>
+                                            <button type="button" id="btn-reset-table" class="action-btn secondary">Reset Default</button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="generated-table-wrapper">
+                                    <table class="live-data-table" id="live-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Role</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="live-table-body">
+                                            <!-- Dynamic table rows will load here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Generation Code Block -->
+                            <div class="card code-card border-orange">
+                                <div class="card-title-bar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="title-icon"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                    <h3>Dynamic Generation Code</h3>
+                                </div>
+                                <div class="code-container">
+                                    <pre><code><span class="k">const</span> <span class="v">data</span> = [
+  [<span class="s">'1'</span>, <span class="s">'John Doe'</span>, <span class="s">'Developer'</span>, <span class="s">'Active'</span>],
+  [<span class="s">'2'</span>, <span class="s">'Jane Smith'</span>, <span class="s">'Designer'</span>, <span class="s">'Pending'</span>],
+  [<span class="s">'3'</span>, <span class="s">'Bob Johnson'</span>, <span class="s">'Manager'</span>, <span class="s">'Active'</span>]
+];
+<span class="v">data</span>.forEach(<span class="v">rowData</span> =&gt; addRow(<span class="v">rowData</span>));</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
